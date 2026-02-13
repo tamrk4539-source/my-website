@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartLink - Valentine</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* شاشة القفل */
+        #lock-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: 0.5s;
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            padding: 30px; border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            text-align: center; width: 80%; max-width: 350px;
+        }
+
+        input {
+            width: 90%; padding: 12px; margin: 20px 0;
+            border-radius: 10px; border: none; outline: none;
+            background: rgba(255,255,255,0.2); color: white; text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff4d6d, #ff85a1);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content { display: none; padding: 20px; text-align: center; }
+
+        .card {
+            background: var(--glass-bg);
+            border-radius: 20px; padding: 20px;
+            margin-bottom: 20px; backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* العداد الزمني */
+        .timer-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        }
+        .timer-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px 5px; border-radius: 15px;
+        }
+        .timer-item span { display: block; font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+        .timer-item label { font-size: 0.8rem; opacity: 0.7; }
+
+        /* مشغل الموسيقى البسيط */
+        .music-player { display: flex; align-items: center; justify-content: space-around; }
+
+        /* الصور */
+        .love-img {
+            width: 100%; border-radius: 15px; margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .fade-in { animation: fadeIn 1.5s ease-in; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="login-card">
+            <div style="font-size: 40px;">💜</div>
+            <h2>عيد الحب</h2>
+            <p>جاهزة يا روحي؟ ✨</p>
+            <input type="password" id="pass" placeholder="اكتبي الباسورد ياروحي">
+            <button class="btn" onclick="checkPass()">دوسي هنا لفتح قلبي ←</button>
+            <p style="font-size: 0.7rem; margin-top: 15px; opacity: 0.6;">لمسة بسيطة... وبعدها هتبدأ الحكاية ❤️</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="fade-in">
+        <p style="color: #ff85a1;">HeartLink — Valentine</p>
+        <h3>بداية حكايتنا ❤️😍</h3>
+
+        <div class="card">
+            <div class="timer-grid">
+                <div class="timer-item"><span id="years">1</span><label>سنين</label></div>
+                <div class="timer-item"><span id="months">1</span><label>شهور</label></div>
+                <div class="timer-item"><span id="days">0</span><label>أيام</label></div>
+                <div class="timer-item"><span id="hours">0</span><label>ساعات</label></div>
+                <div class="timer-item"><span id="minutes">0</span><label>دقائق</label></div>
+                <div class="timer-item"><span id="seconds">0</span><label>ثواني</label></div>
+            </div>
+        </div>
+
+        <div class="card music-player">
+            <div>🎵 <b>أغنيتنا</b></div>
+            <audio id="myAudio" src="my lovee.mp3"></audio>
+            <button class="btn" style="width: auto; padding: 5px 15px;" onclick="togglePlay()">Play / Pause</button>
+        </div>
+
+        <div class="card">
+            <img src="love.jpg" class="love" alt="love">
+            <p><b>إنت أجمل صدفة في حياتي كلها</b></p>
+        </div>
+
+        <div class="card">
+            <p style="font-style: italic;">"فلا هوى بعد هواكِ يُهتوى ❤️"</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. الدخول بالباسورد (الباسورد هو 1234)
+        function checkPass() {
+            const pass = document.getElementById('pass').value;
+            if(pass === "1234") {
+                document.getElementById('lock-screen').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.display = "none";
+                    document.getElementById('main-content').style.display = "block";
+                }, 500);
+            } else {
+                alert("الباسورد غلط يا روحي جربي تاني! 😉");
+            }
+        }
+
+        // 2. العداد الزمني (سنة وشهر)
+        const startDate = new Date('2025-01-13T00:00:00'); 
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const y = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+            const mon = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.44)) % 12);
+            const d = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30.44);
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60) % 60));
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('years').innerText = y;
+            document.getElementById('months').innerText = mon;
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('minutes').innerText = m;
+            document.getElementById('seconds').innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+
+        // 3. التحكم في الموسيقى
+        const audio = document.getElementById('myAudio');
+        function togglePlay() {
+            return audio.paused ? audio.play() : audio.pause();
+        }
+    </script>
+</body>
+</html>
